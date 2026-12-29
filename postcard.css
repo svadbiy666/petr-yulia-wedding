@@ -1,0 +1,96 @@
+/* Full-screen prelude to the invitation. The root stays mounted for uninterrupted audio. */
+html.with-postcard,html.with-postcard body{overflow:hidden;overscroll-behavior:none}
+#postcard{
+  --w:min(87vw,52vh,520px);
+  --w:min(87vw,52dvh,520px);
+  --navy:#183a80;--ochre:#bb8a26;--milk:#fffbed;
+  position:fixed;inset:0;z-index:200;overflow:hidden;isolation:isolate;
+  touch-action:none;color:var(--navy);font-family:var(--serif);text-align:center;
+  -webkit-user-select:none;user-select:none;
+}
+#postcard .pc-scene{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(#fffbed18,#fffbed18),url(./maiolica.webp) center / calc(var(--w)*.91) auto repeat,#fff9e9;
+  will-change:transform;
+}
+#postcard .pc-scene.pc-upper{clip-path:inset(0 0 calc(50% - 1px) 0);pointer-events:none}
+#postcard .pc-scene.pc-lower{clip-path:inset(50% 0 0 0);pointer-events:none}
+#postcard .pc-wrap{
+  width:var(--w);aspect-ratio:380/660;position:relative;
+  font-size:calc(var(--w)*.05);isolation:isolate;
+}
+#postcard .pc-paper{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .35em .7em #44311540)}
+#postcard .pc-lemons{
+  position:absolute;width:44%;aspect-ratio:1.5;right:-6%;top:-4.7%;
+  background:url(./citrus-corners.webp) left top/200% 200% no-repeat;
+  transform:scaleX(-1) rotate(-6deg);transform-origin:50% 45%;
+  filter:url(#pc-knockout) drop-shadow(0 .25em .18em #644c2330);
+  pointer-events:none;
+}
+#postcard .pc-title{
+  font-size:1.22em;position:absolute;top:13.8%;width:100%;
+  font-style:italic;color:var(--ink);line-height:1.2;
+}
+#postcard .pc-percent{
+  position:absolute;top:18.1%;width:100%;font-size:2.72em;line-height:1.04;
+  font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;color:#214491;
+}
+#postcard .pc-photo{
+  position:absolute;top:28%;width:59%;aspect-ratio:3/4;left:20.5%;
+  margin:0;background:#fffdf6;padding:1.72%;border:1px solid #c4973d;
+  box-shadow:.48em .48em 0 #203e83;
+}
+#postcard .pc-window{width:100%;height:100%;position:relative;overflow:hidden;background:#f4ecd4}
+#postcard .pc-print{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;
+  object-fit:cover;opacity:0;
+}
+#postcard .pc-print.pc-on{opacity:1}
+#postcard .pc-monogram{position:absolute;inset:0;display:grid;place-content:center;font:2.5em/1 var(--script);background:radial-gradient(ellipse,#fffef6,#fff9e9);color:var(--navy)}
+#postcard .pc-legend{
+  position:absolute;left:9%;top:78.1%;font-size:1.075em;line-height:1.16;
+  color:var(--ink);font-style:italic;text-align:left;
+}
+#postcard .pc-swish{position:absolute;top:86.1%;width:19.5%;left:37.4%;color:#264e92}
+#postcard .pc-sound{
+  position:absolute;width:29%;top:77%;right:7%;aspect-ratio:1.38;
+  display:grid;place-items:center;cursor:pointer;font-size:1em;color:#1b4386;
+}
+#postcard .pc-wheel{
+  display:block;width:65%;aspect-ratio:1;border-radius:50%;position:absolute;right:0;
+  background:radial-gradient(circle at center,#fffbdb 0 8%,transparent 9% 60%,#fffbdc 61% 65%,#edb735 66% 71%,#f8d962 71%),
+    repeating-conic-gradient(from 9deg,#f8d261 0deg,#ffe581 19deg,#f6cc52 33deg,#fffce1 34deg 36deg);
+  box-shadow:.1em .17em .37em #67471229;transform:rotate(10deg)
+}
+#postcard .pc-wheel:after{content:"";position:absolute;inset:0;background:url(./fiber.svg);border-radius:50%;mix-blend-mode:multiply}
+#postcard .pc-stamp{
+  position:absolute;left:0;width:70%;aspect-ratio:1;display:grid;place-items:center;
+  background:linear-gradient(125deg,#fffef2ab,#fffef348),url(./fiber.svg),#dfe9fa;transform:rotate(-8deg);
+  border:1.1px solid currentColor;border-radius:5%;box-shadow:0 .14em .25em #44311520;
+  transition:transform .2s;
+}
+#postcard .pc-stamp:after{content:"";border:1px solid currentColor;border-radius:2%;inset:8%;position:absolute}
+#postcard .pc-stamp svg{width:54%;height:auto}
+#postcard .pc-sound[aria-pressed=true] .pc-off,#postcard .pc-sound[aria-pressed=false] .pc-onair{display:none}
+#postcard .pc-sound:active .pc-stamp{transform:rotate(1deg) scale(.94)}
+#postcard .pc-skip{
+  font:italic .91em/1 var(--serif);display:flex;gap:.4em;align-items:center;justify-content:center;
+  position:absolute;left:50%;bottom:2.9%;transform:translateX(-50%);color:#385688;min-height:44px;min-width:38%;
+}
+#postcard .pc-skip svg{width:1.25em}
+#postcard .pc-skip:focus-visible,#postcard .pc-sound:focus-visible{outline:2px solid #284d98;outline-offset:2px}
+#postcard:focus{outline:none}
+#postcard .pc-cover{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:var(--paper);z-index:2}
+#postcard .pc-cover *{animation:none!important}
+@media (orientation:landscape) and (max-height:560px){
+  #postcard{--w:min(91vw,53dvh)}
+  #postcard .pc-skip{font-size:14px;left:calc(100% + 16px);top:0;bottom:auto;transform:none;background:#fffdf3;border-radius:50px;min-width:110px;padding:0 9px}
+  #postcard .pc-sound{min-height:44px}
+}
+
+#postcard .pc-cover.pc-fade{animation:pc-cover-fade 250ms cubic-bezier(.33,.67,.67,1) forwards}
+@keyframes pc-cover-fade{from{opacity:1}to{opacity:0}}
+#postcard.pc-reveal .pc-scene{animation:pc-separate var(--pc-exit) cubic-bezier(.72,.05,.28,.95) both}
+#postcard .pc-upper{--pc-distance:-51%}
+#postcard .pc-lower{--pc-distance:51%}
+@keyframes pc-separate{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,var(--pc-distance),0)}}
