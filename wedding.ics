@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+PRODID:-//PY//Wedding Invitation//RU
+VERSION:2.0
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:petr-yulia-030727@petr-yulia-030727.chalkyvale4096.chatgpt.site
+DTSTAMP:20261223T170000Z
+DTSTART:20270703T110000Z
+DTEND:20270703T190000Z
+SUMMARY:Свадьба Петра и Юлии
+LOCATION:Вилла «Аркобалено»\, веранда «Веро
+ на»\, Московская область\, д. Высоково\, у
+ л. Центральная\, 21А
+DESCRIPTION:Сбор гостей в 14:00 по Москве.\nВ 15:00 
+ — церемония. В 16:00 — банкет.\nКарта https://2
+ gis.ru/moscow/geo/70000001048903723/37.748772\,55.960961
+URL:https://2gis.ru/moscow/geo/70000001048903723/37.748772,55.960961
+END:VEVENT
+END:VCALENDAR
