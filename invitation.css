@@ -442,27 +442,28 @@ footer time{display:block;font-variant-numeric:lining-nums;font-size:1.1rem;lett
  .picture-save{min-height:45px}
 }
 
-/* The comparison is available only with the calendar preview link. */
+/* Both calendars use the lemon branches. Only the preview has a switch. */
 .calendar-preview{width:100%;max-width:100%;position:relative}
-.calendar-preview .july{width:100%;overflow:hidden;isolation:isolate;container-type:inline-size}
+.calendar-preview .july{width:100%}
+.july{overflow:hidden;isolation:isolate;container-type:inline-size}
 .calendar-switch{margin:1.15rem auto 0;display:inline-flex;border-radius:2rem;border:1px solid #a9b7cc;background:var(--paper);padding:4px;gap:2px}
 .calendar-switch label{cursor:pointer;display:grid;place-items:center;touch-action:manipulation;min-height:44px;border-radius:2rem;min-width:7rem;color:var(--blue);font-size:1.14rem;line-height:1}
 .calendar-option{position:absolute;bottom:1.5rem;left:50%;width:1px;height:1px;opacity:0}
 #with-vine:checked~.calendar-switch [for="with-vine"],#without-vine:checked~.calendar-switch [for="without-vine"]{background:var(--blue);color:#fff}
 #with-vine:focus-visible~.calendar-switch [for="with-vine"],#without-vine:focus-visible~.calendar-switch [for="without-vine"]{outline:2px solid var(--gold);outline-offset:1px}
 #date.calendar-preview{scroll-margin-top:clamp(1rem,4svh,3rem)}
-.calendar-preview .july{--edge:3rem}
-#with-vine:checked~.july .month-grid:before,#with-vine:checked~.july .month-grid:after{
-  content:"";position:absolute;top:-6%;height:116%;width:32cqw;
+.july{--edge:3rem}
+:is(#date.july,#with-vine:checked~.july) .month-grid:before,:is(#date.july,#with-vine:checked~.july) .month-grid:after{
+  content:"";position:absolute;top:-6%;height:116%;width:32%;
   background:url(./lemon-vine.webp) center / 100% 100% no-repeat;
   pointer-events:none;mix-blend-mode:multiply
 }
-#with-vine:checked~.july .month-grid:before{left:calc(-1 * var(--edge) - 10.4cqw)}
-#with-vine:checked~.july .month-grid:after{right:calc(-1 * var(--edge) - 10.4cqw);transform:scaleX(-1)}
-#with-vine:checked~.july .calendar{margin:auto;width:min(100%,calc(100% - 28cqw + 2 * var(--edge)))}
-@media(max-width:1000px){.calendar-preview .july{--edge:1.85rem}}
+:is(#date.july,#with-vine:checked~.july) .month-grid:before{left:calc(-1 * var(--edge) - 10.4%)}
+:is(#date.july,#with-vine:checked~.july) .month-grid:after{right:calc(-1 * var(--edge) - 10.4%);transform:scaleX(-1)}
+:is(#date.july,#with-vine:checked~.july) .calendar{margin:auto;width:min(100%,calc(72% + 2 * var(--edge)))}
+@media(max-width:1000px){.july{--edge:1.85rem}}
 @media(max-width:810px){.calendar-preview{max-width:510px}}
-@media(max-width:560px){.calendar-preview .july{--edge:1.45rem}}
+@media(max-width:560px){.july{--edge:1.45rem}}
 @media(max-width:365px){
   .calendar-switch{gap:0;padding:3px}
   .calendar-switch label{min-width:5.75rem;font-size:1.06rem}
